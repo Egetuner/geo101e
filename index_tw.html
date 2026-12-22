@@ -189,7 +189,10 @@
     }
 
     .table-wrapper {
+      width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
     }
 
     .matrix-bracket {
@@ -203,6 +206,7 @@
 
     .data-table {
       width: 100%;
+      min-width: 600px;
       border-collapse: collapse;
       text-align: center;
       font-size: 14px;
@@ -213,6 +217,7 @@
     .data-table td {
       border: 1px solid var(--border-color);
       padding: 8px;
+      white-space: nowrap;
     }
 
     .data-table thead {
@@ -261,8 +266,17 @@
     }
 
     @media (max-width: 600px) {
+      body {
+        padding: 12px 8px;
+      }
       .container {
-        padding: 16px;
+        padding: 16px 12px;
+      }
+      .app-card {
+        padding: 14px;
+      }
+      .controls {
+        gap: 8px;
       }
     }
   </style>
@@ -405,7 +419,10 @@
     </div>
 
     <footer>
-      GEO 101E Term Project &middot; Ege Tüner &middot; 010240529 &middot; ITU Geomatics Engineering
+      GEO 101E Term Project &middot; Ege Tüner &middot; 010240529 &middot; ITU Geomatics Engineering &middot;
+      <a href="https://egetuner.github.io/geo101e/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">
+        Live Web Page
+      </a>
     </footer>
   </div>
 
@@ -442,7 +459,7 @@
           const val = (preset && preset[i] && preset[i][j] !== undefined) ? preset[i][j] : (i + j + 1);
           html += `<td style="padding: 3px;">
             <input type="number" step="any" id="${name}_${i}_${j}" value="${val}"
-              style="width: 58px; text-align: center;">
+              style="width: 48px; text-align: center;">
           </td>`;
         }
         html += "</tr>";
